@@ -1,6 +1,12 @@
 # MongoDB development setup · L20
 
-Phase 2 uses JSON files for the HTTP application. The database settings select a connection only for the standalone `db:ping` script. The ping reports the selected database, MongoDB server version, and visible collection names. It closes the client on both success and failure.
+The API uses MongoDB for catalogue, commerce, and accounts. The `db:ping` script uses the same database configuration as the API and reports the database, MongoDB version, and visible collections.
+
+## Local without Docker
+
+From `server/`, run `npm ci`, then `npm run db:local`. The command uses the project's development dependency to obtain the MongoDB binary. It binds to `127.0.0.1`, defaults to port `27017`, and keeps its data in `server/data/store/mongodb`. The first download can take a few minutes. Press Ctrl+C to stop MongoDB when finished.
+
+In another terminal in `server/`, run `npm run db:ping && npm run seed -- --import && npm run dev` for first-time setup. The sequence stops if the database is unavailable or the import fails. If the ping reports a connection error, check the database terminal and `server/data/store/mongodb.log` before starting the API. Vite's proxy needs the API listening on port 4000.
 
 ## Local with Docker Compose
 
@@ -9,7 +15,7 @@ From the server package, run these commands in order.
 ```sh
 cd server
 npm ci
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 docker compose up -d --wait mongo
 DB_TARGET=local npm run db:ping
 ```

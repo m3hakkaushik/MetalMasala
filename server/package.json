@@ -14,6 +14,7 @@
     "export": "node scripts/export-products.js",
     "test": "node --test test/*.test.js",
     "lint": "eslint .",
+    "db:local": "node scripts/db-local.js",
     "db:ping": "node scripts/db-ping.js",
     "ws:demo": "node scripts/ws-demo-server.js",
     "ws:client": "node scripts/ws-demo-client.js"
